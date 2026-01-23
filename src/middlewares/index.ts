@@ -22,6 +22,19 @@ export const initMiddlewares = (app: express.Application): void => {
   // Apply i18n middleware first to detect language for all requests
   app.use(i18nMiddleware);
 
+  // Debug log incoming requests to System Logs (console.* is captured by logService)
+  if (process.env.LOG_REQUESTS === 'true') {
+    app.use((req, res, next) => {
+      const start = Date.now();
+      res.on('finish', () => {
+        console.debug(
+          `[REQ] ${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - start}ms`,
+        );
+      });
+      next();
+    });
+  }
+
   // Serve static files from the dynamically determined frontend path
   // Note: Static files will be handled by the server directly, not here
 

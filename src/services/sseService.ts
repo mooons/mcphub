@@ -567,9 +567,17 @@ export const handleMcpPostRequest = async (req: Request, res: Response): Promise
   const sessionId = req.headers['mcp-session-id'] as string | undefined;
   const group = req.params.group;
   const body = req.body;
-  console.log(
-    `Handling MCP post request for sessionId: ${sessionId} and group: ${group}${username ? ` for user: ${username}` : ''} with body: ${JSON.stringify(body)}`,
-  );
+  if (process.env.LOG_REQUESTS === 'true') {
+    let bodyText = '';
+    try {
+      bodyText = JSON.stringify(body);
+    } catch {
+      bodyText = '[unserializable body]';
+    }
+    console.debug(
+      `[MCP REQ] sessionId=${sessionId ?? 'none'} group=${group ?? 'none'}${username ? ` user=${username}` : ''} body=${bodyText}`,
+    );
+  }
 
   // Get filtered settings based on user context (after setting user context)
   const systemConfigDao = getSystemConfigDao();

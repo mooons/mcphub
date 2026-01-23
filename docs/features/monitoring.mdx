@@ -79,9 +79,11 @@ LOG_FORMAT=json
 # Log file location
 LOG_FILE=/var/log/mcphub/app.log
 
-# Enable request logging
-ENABLE_REQUEST_LOGS=true
+# Enable request logging (includes MCP request bodies)
+LOG_REQUESTS=true
 ```
+
+When `LOG_REQUESTS=true`, MCPHub logs incoming request lines and MCP request bodies (including `/mcp` endpoints and tool calls via the API).
 
 ### Structured Logging
 

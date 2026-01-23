@@ -49,6 +49,16 @@ export const callTool = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
+    if (process.env.LOG_REQUESTS === 'true') {
+      let bodyText = '';
+      try {
+        bodyText = JSON.stringify(req.body);
+      } catch {
+        bodyText = '[unserializable body]';
+      }
+      console.debug(`[MCP API REQ] server=${server} tool=${toolName} body=${bodyText}`);
+    }
+
     // Get the server info to access the tool's input schema
     const serverInfo = getServerByName(server);
     let inputSchema: Record<string, any> = {};
